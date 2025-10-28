@@ -15,7 +15,6 @@ const Cart = () => {
       const data = response.data;
       console.log("Cart data:", data);
 
-      // If you’re using state to store cart items:
       setCart({ items: data.items, total: data.total });
     } catch (error) {
       console.error(

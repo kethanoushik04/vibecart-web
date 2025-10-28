@@ -48,7 +48,6 @@ const LoginSignup = () => {
     }
   };
 
-  // --- Common Submit Handler ---
   const handleSubmit = (e) => {
     e.preventDefault();
     setError("");
@@ -70,7 +69,6 @@ const LoginSignup = () => {
           {mode === "login" ? "Login" : "Sign Up"}
         </h2>
 
-        {/* Signup Name Field */}
         {mode === "signup" && (
           <input
             type="text"

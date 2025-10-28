@@ -1,6 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
 
-// Load saved user info and login state from localStorage
 const savedUser = JSON.parse(localStorage.getItem("user"));
 const savedLoginStatus = JSON.parse(localStorage.getItem("isLoggedIn"));
 
@@ -14,7 +13,7 @@ const userSlice = createSlice({
   initialState,
   reducers: {
     login: (state, action) => {
-      state.user = action.payload; // user info (ex: {name, email, id})
+      state.user = action.payload; 
       state.isLoggedIn = true;
       localStorage.setItem("user", JSON.stringify(state.user));
       localStorage.setItem("isLoggedIn", true);
