@@ -6,8 +6,23 @@ const Cart = () => {
   const [cart, setCart] = useState({ items: [], total: 0 });
   const navigate = useNavigate();
 
-  const fetchCart = () => {
-    axios.get("http://localhost:5000/api/cart").then((res) => setCart(res.data));
+  const fetchCart = async () => {
+    try {
+      const response = await axios.get("http://localhost:5000/api/cart", {
+        withCredentials: true, 
+      });
+
+      const data = response.data;
+      console.log("Cart data:", data);
+
+      // If you’re using state to store cart items:
+      setCart({ items: data.items, total: data.total });
+    } catch (error) {
+      console.error(
+        "Error fetching cart:",
+        error.response?.data || error.message
+      );
+    }
   };
 
   useEffect(() => {
@@ -15,7 +30,9 @@ const Cart = () => {
   }, []);
 
   const removeItem = async (id) => {
-    await axios.delete(`http://localhost:5000/api/cart/${id}`);
+    await axios.delete(`http://localhost:5000/api/cart/${id}`, {
+      withCredentials: true,
+    });
     fetchCart();
   };
 
@@ -27,9 +44,14 @@ const Cart = () => {
       ) : (
         <div>
           {cart.items.map((item) => (
-            <div key={item._id} className="flex justify-between items-center mb-3 border-b pb-2">
+            <div
+              key={item._id}
+              className="flex justify-between items-center mb-3 border-b pb-2"
+            >
               <p>{item.product.name}</p>
-              <p>${item.product.price} × {item.qty}</p>
+              <p>
+                ${item.product.price} × {item.qty}
+              </p>
               <button
                 onClick={() => removeItem(item._id)}
                 className="text-red-600 hover:underline"

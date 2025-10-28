@@ -10,7 +10,9 @@ const Register = () => {
       await axios.post("http://localhost:5000/api/auth/register", form);
       alert("Registration successful");
       window.location.href = "/";
-    } catch (error) {
+    } catch (err) {
+        console.log(err);
+        
       alert("Registration failed");
     }
   };
