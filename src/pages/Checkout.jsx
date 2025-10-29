@@ -15,7 +15,7 @@ const Checkout = () => {
     try {
       const { data } = await axios.post(
         "http://localhost:5000/api/checkout",
-        form, // backend handles cart internally if not provided
+        form, 
         { withCredentials: true }
       );
 
@@ -30,7 +30,7 @@ const Checkout = () => {
   };
 
   if (receipt) {
-    // ✅ Show order confirmation receipt
+    
     return (
       <div className="flex flex-col items-center justify-center min-h-screen bg-gray-100 p-6">
         <div className="bg-white p-8 rounded-2xl shadow-lg w-full max-w-md text-center">
@@ -71,7 +71,6 @@ const Checkout = () => {
     );
   }
 
-  // 🧾 Checkout form
   return (
     <div className="flex justify-center items-center min-h-screen bg-gray-100">
       <form
